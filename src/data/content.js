@@ -14,7 +14,7 @@ export const profile = {
   phone: '+92 327 6058089',
   phoneHref: '+923276058089',
   github: 'https://github.com/Dauddev07',
-  linkedin: 'https://www.linkedin.com/in/daud-khalil',
+  linkedin: 'https://www.linkedin.com/in/daud-khalil-558913308/',
   resume: '/Daud_Khalil_Resume.pdf',
   summary:
     'Associate Software Engineer at Techverx, building multi-tenant SaaS products with React, Next.js, Nest.js, FastAPI and PostgreSQL. I own features end to end, from database design and secure APIs to responsive interfaces, and I bring hands-on experience in applied AI with LangChain agents, RAG pipelines and deep learning.',

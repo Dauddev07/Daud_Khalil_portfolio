@@ -12,7 +12,7 @@ A single-page personal portfolio built with React, Vite, Tailwind CSS and Framer
 [![Framer Motion](https://img.shields.io/badge/Framer_Motion-11-0055FF?logo=framer&logoColor=white)](https://motion.dev)
 
 <a href="https://github.com/Dauddev07">GitHub</a> ·
-<a href="https://www.linkedin.com/in/daud-khalil">LinkedIn</a> ·
+<a href="https://www.linkedin.com/in/daud-khalil-558913308/">LinkedIn</a> ·
 <a href="mailto:daudkhalil101@gmail.com">Email</a>
 
 <img src="docs/preview.jpg" alt="Portfolio homepage — dark theme with amber gold accents" width="100%">
@@ -170,7 +170,7 @@ Verified in-browser rather than assumed:
 **Daud Khalil** — Bahawalpur, Pakistan
 
 - Email — [daudkhalil101@gmail.com](mailto:daudkhalil101@gmail.com)
-- LinkedIn — [linkedin.com/in/daud-khalil](https://www.linkedin.com/in/daud-khalil)
+- LinkedIn — [linkedin.com/in/daud-khalil-558913308](https://www.linkedin.com/in/daud-khalil-558913308/)
 - GitHub — [github.com/Dauddev07](https://github.com/Dauddev07)
 
 Open to AI/ML and full-stack roles, internships and freelance work.

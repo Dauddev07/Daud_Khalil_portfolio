@@ -9,7 +9,7 @@ const channels = [
   { label: 'Email', value: profile.email, href: `mailto:${profile.email}`, Icon: Mail, copyable: true },
   { label: 'Phone', value: profile.phone, href: `tel:${profile.phoneHref}`, Icon: Phone, copyable: true },
   { label: 'GitHub', value: 'github.com/Dauddev07', href: profile.github, Icon: Github },
-  { label: 'LinkedIn', value: 'linkedin.com/in/daud-khalil', href: profile.linkedin, Icon: Linkedin },
+  { label: 'LinkedIn', value: 'linkedin.com/in/daud-khalil-558913308', href: profile.linkedin, Icon: Linkedin },
 ]
 
 export default function Contact() {
