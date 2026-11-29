@@ -13,7 +13,7 @@ function Counter({ value, suffix }) {
   useEffect(() => {
     if (!inView) return
     const target = parseFloat(value)
-    const decimals = value.includes('.') ? 1 : 0
+    const decimals = (value.split('.')[1] || '').length
     const duration = 1400
     const start = performance.now()
     let frame

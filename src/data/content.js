@@ -2,12 +2,13 @@ export const profile = {
   name: 'Daud Khalil',
   firstName: 'Daud',
   roles: [
-    'AI/ML Engineer',
+    'Associate Software Engineer',
     'Full-Stack Developer',
+    'AI/ML Engineer',
     'React & Next.js Developer',
-    'FastAPI & Nest.js Developer',
+    'Nest.js & FastAPI Developer',
   ],
-  tagline: 'AI/ML Engineer & Full-Stack Developer',
+  tagline: 'Associate Software Engineer · Full-Stack & AI/ML',
   location: 'Bahawalpur, Pakistan',
   email: 'daudkhalil101@gmail.com',
   phone: '+92 327 6058089',
@@ -16,19 +17,19 @@ export const profile = {
   linkedin: 'https://www.linkedin.com/in/daud-khalil',
   resume: '/Daud_Khalil_Resume.pdf',
   summary:
-    'I build AI-powered products end to end — from LangChain agents, RAG pipelines and FastAPI services to polished React and Next.js interfaces. Most recently I shipped a live multi-tenant clinic platform with an AI triage chatbot, and spent three months at Techverx building features for an enterprise project-management platform.',
+    'Associate Software Engineer at Techverx, building multi-tenant SaaS products with React, Next.js, Nest.js, FastAPI and PostgreSQL. I own features end to end, from database design and secure APIs to responsive interfaces, and I bring hands-on experience in applied AI with LangChain agents, RAG pipelines and deep learning.',
   intro: [
-    'I am a Computer Science undergraduate at the Islamia University of Bahawalpur and a full-stack developer moving deeper into AI engineering. I like the part of the job where an AI feature stops being a prompt in a playground and becomes a product people actually log into.',
-    'On the AI side I work with Python, LangChain agents, RAG pipelines and vector databases. On the product side I build REST APIs with FastAPI, Nest.js and Express, model data in PostgreSQL and MongoDB, and ship interfaces in React and Next.js.',
-    'During my three-month internship at Techverx in Lahore I worked on PMO Vision 360, an enterprise Jira-style project management platform, where I owned UI work and shipped a GitHub integration and a comments system inside the task UI.',
+    'I am a Computer Science undergraduate at the Islamia University of Bahawalpur, in my 7th semester with a 3.75 CGPA, and an Associate Software Engineer at Techverx in Lahore. I like the part of the job where a feature stops being an idea and becomes a product people actually log into.',
+    'On the product side I build interfaces in React and Next.js, REST APIs with Nest.js and FastAPI, and data models in PostgreSQL. On the AI side I work with Python, LangChain agents, RAG pipelines and vector databases.',
+    'I joined Techverx as an AI/ML intern, where I built and deployed an AI-powered clinic management system and delivered UI features for PMO Vision 360. I then moved into a full-time role on a multi-tenant SaaS platform for restaurants and retail, working across its POS, online ordering website, console and backoffice.',
   ],
 }
 
 export const stats = [
-  { value: '3', suffix: ' mo', label: 'Industry internship' },
+  { value: '5', suffix: '+ mo', label: 'Industry experience' },
   { value: '10', suffix: '+', label: 'Projects shipped' },
-  { value: '4', suffix: '+', label: 'Live deployments' },
-  { value: '3.7', suffix: '/4.0', label: 'Current CGPA' },
+  { value: '5', suffix: '+', label: 'Live deployments' },
+  { value: '3.75', suffix: '/4.0', label: 'Current CGPA' },
 ]
 
 export const skillGroups = [
@@ -65,17 +66,7 @@ export const skillGroups = [
   {
     title: 'Frontend',
     caption: 'Interfaces people enjoy using',
-    items: [
-      'React 19',
-      'Next.js',
-      'JavaScript (ES6+)',
-      'TypeScript',
-      'React Router',
-      'Tailwind CSS',
-      'Zustand',
-      'Framer Motion',
-      'Recharts',
-    ],
+    items: ['React.js', 'Next.js', 'JavaScript (ES6+)', 'TypeScript', 'HTML', 'CSS'],
   },
   {
     title: 'Tools & Delivery',
@@ -100,10 +91,24 @@ export const marqueeSkills = [
   'Vector DBs',
   'JWT Auth',
   'ChromaDB',
-  'Tailwind CSS',
 ]
 
 export const experience = [
+  {
+    role: 'Associate Software Engineer',
+    company: 'Techverx',
+    location: 'Lahore, Pakistan',
+    period: 'Sep 2026 — Present',
+    length: 'Current',
+    summary:
+      'Moved from internship to a full-time role on a multi-tenant SaaS platform for restaurant and retail businesses, contributing across its POS, online ordering website, console and backoffice.',
+    points: [
+      'Work across the full stack, building React and Next.js interfaces and Nest.js APIs, and taking features from requirements through code review to release in an Agile team.',
+      'Improved the UI and user experience across the platform\'s apps, including the online ordering website.',
+      'Contributed to core areas such as access control, two-factor authentication, and store and employee management.',
+    ],
+    stack: ['Next.js', 'React', 'TypeScript', 'Nest.js', 'Prisma', 'PostgreSQL'],
+  },
   {
     role: 'AI/ML Intern',
     company: 'Techverx',
@@ -128,7 +133,7 @@ export const education = [
     degree: "Bachelor's in Computer Science",
     school: 'Islamia University of Bahawalpur',
     period: '2023 — 2027',
-    detail: 'CGPA 3.7 / 4.0',
+    detail: '7th Semester · CGPA 3.75 / 4.0',
   },
   {
     degree: 'Intermediate in Computer Science',
@@ -199,6 +204,25 @@ export const projects = [
       org: 'https://github.com/pmo360view',
     },
     privateRepo: true,
+  },
+  {
+    id: 'pocket-manager',
+    title: 'Pocket Manager',
+    category: 'Full-Stack · Personal Finance',
+    year: '2026',
+    accent: 'from-accent/12 via-haze-glow/6 to-transparent',
+    tagline: 'Personal finance app I use every day to keep track of every rupee.',
+    description:
+      'A full-stack personal finance manager for income, spending, multiple accounts and savings, loans with repayment history, and expected and recurring payments, with a mobile-first interface built for daily use.',
+    highlights: [
+      'Tracks income, spending, multiple accounts and savings, loans with repayments, and recurring payments in one place.',
+      'Secure sign-in with NextAuth and bcrypt, plus instant (optimistic) UI updates.',
+      'Versioned TypeORM migrations, deployed on Vercel with a Neon PostgreSQL database.',
+    ],
+    stack: ['Next.js', 'React', 'TypeScript', 'TypeORM', 'PostgreSQL', 'NextAuth'],
+    links: {
+      live: 'https://mypocketmanager.vercel.app',
+    },
   },
   {
     id: 'beancraft',
