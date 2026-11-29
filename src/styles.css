@@ -262,3 +262,16 @@ a.c-card:hover .c-arr { color: var(--cobalt); transform: translate(3px,-3px); }
 /* keep the custom cursor hidden until the pointer first moves */
 .cursor, .cursor-dot { opacity: 0; transition: opacity .3s, width .35s, height .35s, background .35s, border-color .35s; }
 body.cursor-on .cursor, body.cursor-on .cursor-dot { opacity: 1; }
+
+/* phones: let the hero grow with its content and keep the top row clear of the nav pills */
+@media (max-width: 860px) {
+  .hero { height: auto; min-height: 100svh; }
+  .hero .inner { position: relative; inset: auto; min-height: 100svh; gap: 36px; padding-top: calc(108px + env(safe-area-inset-top, 0px)); padding-bottom: 36px; }
+  .hero .toprow { gap: 12px 20px; }
+  .title { gap: 14px; }
+  .oval { width: min(62vw, 300px); height: min(40vw, 196px); }
+}
+
+/* contact cards: keep long links clear of the ↗ arrow */
+a.c-card { padding-right: 56px; }
+a.c-card .c-arr { right: 18px; }

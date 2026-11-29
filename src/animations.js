@@ -120,7 +120,11 @@ export function initAnimations() {
         .to('.hero .toprow, .hero .bottom', { opacity: 0, y: -30 }, 0)
     })
     mm.add('(max-width: 860px)', () => {
-      gsap.to('#oval', { scale: 1.25, scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } })
+      // fromTo so the scrubbed range starts at full size, not the preloader's scale(0)
+      gsap.fromTo('#oval', { scale: 1 }, {
+        scale: 1.15, ease: 'none', immediateRender: false,
+        scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true },
+      })
     })
 
     /* page background: slightly lifted warm black for about/experience */
