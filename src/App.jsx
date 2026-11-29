@@ -1,31 +1,29 @@
-import Background from './components/Background'
-import ScrollProgress from './components/ScrollProgress'
-import Nav from './components/Nav'
-import Hero from './components/Hero'
-import About from './components/About'
-import Skills from './components/Skills'
-import Experience from './components/Experience'
-import Projects from './components/Projects'
-import Education from './components/Education'
-import Contact from './components/Contact'
-import Footer from './components/Footer'
+import { useEffect } from 'react'
+import { Preloader, Grain, Cursor, Nav } from './components/Chrome'
+import { Hero, Marquee } from './components/Hero'
+import { About, Experience, Skills } from './components/Sections'
+import { Work } from './components/Work'
+import { Contact } from './components/Contact'
+import { initAnimations } from './animations'
 
 export default function App() {
+  useEffect(() => initAnimations(), [])
+
   return (
     <>
-      <Background />
-      <ScrollProgress />
+      <Preloader />
+      <Grain />
+      <Cursor />
       <Nav />
       <main>
         <Hero />
+        <Marquee />
         <About />
-        <Skills />
         <Experience />
-        <Projects />
-        <Education />
+        <Work />
+        <Skills />
         <Contact />
       </main>
-      <Footer />
     </>
   )
 }

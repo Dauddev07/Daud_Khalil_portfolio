@@ -2,20 +2,20 @@
 
 # Daud Khalil — Portfolio
 
-**AI/ML Engineer · Full-Stack Developer**
+**Associate Software Engineer · Full-Stack & AI Engineer**
 
-A single-page personal portfolio built with React, Vite, Tailwind CSS and Framer Motion.
+A single-page, award-style portfolio built with React, Vite, GSAP and Lenis.
 
 [![React](https://img.shields.io/badge/React-18-61DAFB?logo=react&logoColor=white)](https://react.dev)
 [![Vite](https://img.shields.io/badge/Vite-5-646CFF?logo=vite&logoColor=white)](https://vite.dev)
-[![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-3-06B6D4?logo=tailwindcss&logoColor=white)](https://tailwindcss.com)
-[![Framer Motion](https://img.shields.io/badge/Framer_Motion-11-0055FF?logo=framer&logoColor=white)](https://motion.dev)
+[![GSAP](https://img.shields.io/badge/GSAP-3-88CE02?logo=greensock&logoColor=white)](https://gsap.com)
 
+<a href="https://daudkhalil.vercel.app">Live site</a> ·
 <a href="https://github.com/Dauddev07">GitHub</a> ·
 <a href="https://www.linkedin.com/in/daud-khalil-558913308/">LinkedIn</a> ·
 <a href="mailto:daudkhalil101@gmail.com">Email</a>
 
-<img src="docs/preview.jpg" alt="Portfolio homepage — dark theme with amber gold accents" width="100%">
+<img src="docs/preview.jpg" alt="Portfolio hero — Daud Khalil in large serif type around an oval portrait, warm black with gold accents" width="100%">
 
 </div>
 
@@ -23,42 +23,39 @@ A single-page personal portfolio built with React, Vite, Tailwind CSS and Framer
 
 ## Overview
 
-A portfolio site that presents my work as an AI/ML engineer and full-stack developer:
-LangChain agents and RAG pipelines on the AI side, FastAPI and Nest.js services on the
-backend, React and Next.js on the frontend.
+A portfolio for my work as a full-stack and AI engineer: React and Next.js on the
+frontend, Nest.js and FastAPI on the backend, LangChain agents and RAG pipelines on the AI side.
 
-The site is fully static. There is no backend, no database and no API keys — it builds to
+The site is fully static. There is no backend, no database and no API keys. It builds to
 plain HTML, CSS and JavaScript and deploys anywhere that serves files.
 
-**Sections:** Hero · About · Skills · Experience · Selected Work · Education · Contact
+**Sections:** Hero · About · Experience · Selected Work · Skills & Education · Contact
 
 ## Features
 
-- **Content-driven** — every project, skill, link and paragraph lives in a single file
-  ([`src/data/content.js`](src/data/content.js)). Adding a project means appending an
-  object to an array; no component code changes.
-- **Scroll-triggered animations** — sections fade and slide into view through a shared
-  `Reveal` wrapper, and replay each time they re-enter the viewport.
-- **Animated hero** — role text types and deletes on a loop, with a continuous tech-stack
-  marquee along the bottom.
-- **Animated counters** — stats count up from zero when scrolled into view.
-- **Responsive down to 320px** — no horizontal overflow at any width.
-- **Accessible by default** — see [Accessibility](#accessibility) below.
-- **Design tokens** — colours, fonts and keyframes are defined once in
-  [`tailwind.config.js`](tailwind.config.js); changing the accent colour restyles the
-  entire site.
+- **Preloader** with a 0–100 counter and cycling words, then a curtain reveal of the hero.
+- **Kinetic hero** where the name slides in letter by letter around an oval portrait; on
+  scroll the hero pins, the words part and the portrait grows.
+- **Smooth scrolling** (Lenis) synced with GSAP ScrollTrigger.
+- **Velocity marquee** that speeds up and reverses with scroll direction.
+- **Word-by-word about text** that lights up as you scroll, with counting stats.
+- **Horizontal project gallery**: vertical scroll drives six pinned project panels sideways,
+  each with its own illustration and a progress bar. Stacks vertically on phones.
+- **Custom cursor** that grows and labels links ("Open", "Code", "Copy"), desktop only.
+- **Full-screen menu**, film-grain overlay and a live Pakistan clock in the footer.
+- **Content-driven**: every project, skill, link and paragraph lives in
+  [`src/data/content.js`](src/data/content.js).
 
 ## Tech Stack
 
 | Area | Technology | Role |
 | --- | --- | --- |
-| UI | React 18 | Components, hooks, local state |
+| UI | React 18 | Components and local state |
 | Build | Vite 5 | Dev server with HMR, production bundle |
-| Styling | Tailwind CSS 3 | Utility-first styling, design tokens |
-| Animation | Framer Motion 11 | Scroll reveals, layout transitions, gestures |
-| Icons | Lucide React | SVG icon set |
-| Fonts | Playfair Display · Inter · JetBrains Mono | Display serif, body sans, monospace |
-| Tooling | PostCSS · Autoprefixer | Tailwind compilation, vendor prefixes |
+| Animation | GSAP 3 + ScrollTrigger | Preloader, pins, scroll-linked and reveal animations |
+| Scrolling | Lenis | Smooth scroll |
+| Styling | Plain CSS | Design tokens and section styles in `src/styles.css` |
+| Fonts | Playfair Display · Anton · Inter Tight · JetBrains Mono | Display serif, big type, body, labels |
 
 ## Getting Started
 
@@ -82,9 +79,6 @@ npm run dev
 
 Opens at `http://localhost:5173` with hot module replacement.
 
-> **Note:** edits to `tailwind.config.js` are not picked up by HMR. Restart the dev server
-> after changing colours, fonts or keyframes.
-
 ### Production build
 
 ```bash
@@ -97,24 +91,25 @@ npm run preview  # serves the built bundle locally
 ```
 .
 ├── index.html              # HTML shell, meta tags, font links
-├── tailwind.config.js      # design tokens: colours, fonts, keyframes
-├── postcss.config.js       # runs Tailwind + Autoprefixer
 ├── vite.config.js          # Vite + React plugin
 ├── public/                 # served as-is, never processed
 │   ├── Daud_Khalil_Resume.pdf
 │   └── favicon.svg
 └── src/
     ├── main.jsx            # React entry point
-    ├── App.jsx             # section order
-    ├── index.css           # Tailwind directives, base styles, .card/.chip
+    ├── App.jsx             # section order, starts the animations
+    ├── animations.js       # all GSAP / Lenis / cursor logic
+    ├── styles.css          # tokens and styles for every section
     ├── assets/             # images imported by components
     ├── data/
-    │   └── content.js      # ← all site content lives here
+    │   └── content.js      # all site content lives here
     └── components/
-        ├── Nav.jsx  Hero.jsx  About.jsx  Skills.jsx
-        ├── Experience.jsx  Projects.jsx  ProjectVisual.jsx
-        ├── Education.jsx  Contact.jsx  Footer.jsx
-        └── Reveal.jsx  SectionHeading.jsx  Background.jsx  ScrollProgress.jsx
+        ├── Chrome.jsx      # preloader, grain, cursor, nav, overlay menu
+        ├── Hero.jsx        # hero + marquee
+        ├── Sections.jsx    # about, experience, skills & education
+        ├── Work.jsx        # horizontal project gallery and illustrations
+        ├── Contact.jsx     # contact cards and footer
+        └── Split.jsx       # letter / word splitting helpers
 ```
 
 ## Customising
@@ -124,13 +119,13 @@ npm run preview  # serves the built bundle locally
 | Any text, project, skill or link | `src/data/content.js` |
 | Profile photo | `src/assets/daud.jpg` (keep the filename) |
 | Resume PDF | `public/Daud_Khalil_Resume.pdf` (keep the filename) |
-| Accent colour, fonts, animations | `tailwind.config.js` |
+| Colours and fonts | the `:root` tokens at the top of `src/styles.css` |
+| Animation timing | `src/animations.js` |
 | Section order | `src/App.jsx` |
-| Layout of one section | that file in `src/components/` |
 | SEO title and link previews | `index.html` |
 
 **Adding a project:** append an object to the `projects` array in `content.js`. Set
-`featured: true` for the large alternating layout, or leave it off for the compact grid.
+`visual` to one of `chat`, `money`, `order`, `board`, `digit` or `invoice` to choose its illustration.
 
 ## Deployment
 
@@ -155,15 +150,12 @@ Any static host works — the build output is plain files.
 
 ## Accessibility
 
-Verified in-browser rather than assumed:
-
-- **Contrast** — all body and UI text clears a 7:1 ratio against the background,
-  above the WCAG AA requirement of 4.5:1.
-- **Tap targets** — every interactive element meets the 44×44px minimum.
-- **Keyboard navigation** — a visible `:focus-visible` ring on all focusable elements.
-- **Reduced motion** — `prefers-reduced-motion` disables every animation and transition.
-- **Semantics** — `aria-label` on all icon-only controls, alt text on images.
-- **No horizontal scroll** at 320px, 375px, 768px or above.
+- **Reduced motion**: with `prefers-reduced-motion`, the preloader, smooth scroll and all
+  scroll animations are switched off and the page renders static.
+- **Keyboard**: visible `:focus-visible` outlines; the menu closes with Escape and its links
+  are inert while it is closed.
+- **Touch**: the custom cursor only appears on devices with a fine pointer.
+- **Semantics**: alt text on images, `aria-label` on the split hero heading.
 
 ## Contact
 
@@ -173,7 +165,7 @@ Verified in-browser rather than assumed:
 - LinkedIn — [linkedin.com/in/daud-khalil-558913308](https://www.linkedin.com/in/daud-khalil-558913308/)
 - GitHub — [github.com/Dauddev07](https://github.com/Dauddev07)
 
-Open to AI/ML and full-stack roles, internships and freelance work.
+Open to full-stack and AI engineering roles, freelance projects and collaborations.
 
 ## License
 
