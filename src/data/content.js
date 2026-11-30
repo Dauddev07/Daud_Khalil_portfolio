@@ -26,7 +26,7 @@ export const aboutText = [
   { text: "I'm an " },
   { text: 'Associate Software Engineer', em: true },
   {
-    text: ' at Techverx, building a multi-tenant SaaS platform for restaurants and retail. I started as an AI/ML intern and shipped an AI-powered clinic platform from design to deployment. I care about the moment a feature stops being an idea and becomes something people use every day.',
+    text: ' who loves turning ideas into reliable, well-crafted software. I work across the full stack, from clean interfaces to secure APIs and databases, and bring AI into products where it truly helps. I care about writing code that lasts and building things people enjoy using every day.',
   },
 ]
 
