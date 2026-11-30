@@ -45,7 +45,7 @@ export function Experience() {
   return (
     <section className="exp" id="experience" data-theme-bg="bone">
       <div className="wrap">
-        <Label index="02" title="Experience" note="2026 — Now" />
+        <Label index="02" title="Experience" note="2+ years" />
         {experience.map((job) => (
           <div className="xrow rv" key={job.role}>
             <div className="mono">
@@ -94,9 +94,6 @@ export function Skills() {
           {education.map((e) => (
             <div className="rv" key={e.degree}>
               <div>
-                <span className="mono" style={{ color: 'var(--mid)' }}>
-                  {e.period}
-                </span>
                 <h3>{e.degree}</h3>
                 <p>{e.school}</p>
               </div>

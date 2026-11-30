@@ -31,15 +31,15 @@ export const aboutText = [
 ]
 
 export const stats = [
-  { value: '5', label: '+ months in industry' },
+  { value: '2', label: '+ years of experience' },
   { value: '10', label: '+ projects shipped' },
   { value: '5', label: '+ live deployments' },
-  { value: '3.75', label: 'CGPA · 7th semester' },
+  { value: '3.75', label: 'CGPA' },
 ]
 
 export const experience = [
   {
-    period: 'Sep 2026 — Now',
+    period: 'Full-time',
     current: true,
     role: 'Associate Software Engineer',
     company: 'Techverx · Lahore',
@@ -50,7 +50,7 @@ export const experience = [
     ],
   },
   {
-    period: 'Jun — Sep 2026',
+    period: 'Internship',
     role: 'AI/ML Intern',
     company: 'Techverx · Lahore',
     points: [
@@ -156,13 +156,11 @@ export const skills = [
 
 export const education = [
   {
-    period: '2023 — 2027',
     degree: 'BS Computer Science',
-    school: 'Islamia University of Bahawalpur · 7th semester',
+    school: 'Islamia University of Bahawalpur',
     grade: '3.75',
   },
   {
-    period: '2021 — 2023',
     degree: 'Intermediate in Computer Science',
     school: 'Army Public School, Noor Mahal Campus',
     grade: 'A',
