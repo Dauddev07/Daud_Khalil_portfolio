@@ -17,7 +17,7 @@ export const profile = {
   resume: '/Daud_Khalil_Resume.pdf',
 }
 
-export const preloaderWords = ['Full-stack', 'AI / ML', 'SaaS', 'Daud Khalil']
+export const preloaderWords = ['Full-stack', 'AI / ML', 'SaaS', 'Welcome']
 
 export const marqueeWords = ['Full-stack', 'AI / ML', 'SaaS', 'React', 'Nest.js', 'FastAPI']
 

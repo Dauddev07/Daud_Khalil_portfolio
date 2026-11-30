@@ -44,36 +44,61 @@ export function initAnimations() {
   )
 
   const ctx = gsap.context(() => {
-    /* custom cursor */
+    /* custom cursor: lagging gold ring that stretches with speed, glowing dot, labels on links */
     if (fine) {
       const c = document.getElementById('cursor')
       const d = document.getElementById('cdot')
       const lab = document.getElementById('clabel')
-      const xTo = gsap.quickTo(c, 'x', { duration: 0.45, ease: 'power3' })
-      const yTo = gsap.quickTo(c, 'y', { duration: 0.45, ease: 'power3' })
+      const xTo = gsap.quickTo(c, 'x', { duration: 0.5, ease: 'power3' })
+      const yTo = gsap.quickTo(c, 'y', { duration: 0.5, ease: 'power3' })
+      const dx = gsap.quickTo(d, 'x', { duration: 0.08, ease: 'power2' })
+      const dy = gsap.quickTo(d, 'y', { duration: 0.08, ease: 'power2' })
+      let px = 0
+      let py = 0
+      let grown = false
       on(window, 'pointermove', (e) => {
         document.body.classList.add('cursor-on')
         xTo(e.clientX)
         yTo(e.clientY)
-        gsap.set(d, { x: e.clientX, y: e.clientY })
+        dx(e.clientX)
+        dy(e.clientY)
+        // stretch the ring along the direction of travel
+        const vx = e.clientX - px
+        const vy = e.clientY - py
+        px = e.clientX
+        py = e.clientY
+        if (!grown) {
+          const speed = Math.min(Math.hypot(vx, vy) / 60, 0.45)
+          gsap.to(c, { rotation: (Math.atan2(vy, vx) * 180) / Math.PI, scaleX: 1 + speed, scaleY: 1 - speed * 0.5, duration: 0.25, ease: 'power2.out', overwrite: 'auto' })
+          gsap.to(c, { scaleX: 1, scaleY: 1, duration: 0.6, ease: 'elastic.out(1,.5)', delay: 0.12, overwrite: false })
+        }
       })
-      const grow = (size) => () => (c.style.width = c.style.height = size)
+      on(window, 'pointerdown', () => c.classList.add('press'))
+      on(window, 'pointerup', () => c.classList.remove('press'))
+      on(document, 'pointerleave', () => document.body.classList.remove('cursor-on'))
+      const setGrow = (label) => {
+        grown = !!label
+        document.body.classList.toggle('cursor-grow', grown)
+        c.classList.toggle('grow', grown)
+        if (label) {
+          lab.textContent = label
+          gsap.to(c, { rotation: 0, scaleX: 1, scaleY: 1, duration: 0.3, overwrite: 'auto' })
+        }
+      }
       document.querySelectorAll('[data-cursor]').forEach((el) => {
         on(el, 'pointerenter', () => {
           const t = el.getAttribute('data-cursor')
-          if (t) {
-            lab.textContent = t
-            c.classList.add('grow')
-          } else grow('64px')()
+          if (t) setGrow(t)
+          else c.classList.add('hover')
         })
         on(el, 'pointerleave', () => {
-          c.classList.remove('grow')
-          grow('')()
+          setGrow('')
+          c.classList.remove('hover')
         })
       })
       document.querySelectorAll('a:not([data-cursor]), button:not([data-cursor])').forEach((el) => {
-        on(el, 'pointerenter', grow('64px'))
-        on(el, 'pointerleave', grow(''))
+        on(el, 'pointerenter', () => c.classList.add('hover'))
+        on(el, 'pointerleave', () => c.classList.remove('hover'))
       })
     }
 
@@ -81,24 +106,43 @@ export function initAnimations() {
     lenis.stop()
     const wEl = pre.querySelector('.words span')
     const cnt = document.getElementById('cnt')
+    const ring = document.getElementById('prering')
+    const ringLen = 2 * Math.PI * 56
     const counter = { v: 0 }
     const heroChars = document.querySelectorAll('.hero .title .w span')
     gsap.set(heroChars, { yPercent: 110 })
     gsap.set('#oval', { scale: 0, rotate: -20 })
     gsap.set('.hero .toprow > *, .hero .bottom > *', { y: 30, opacity: 0 })
+    gsap.set('.pre-name span', { yPercent: 110 })
+    gsap.set('.pre-photo', { scale: 0.6, opacity: 0 })
+    gsap.set('.pre-top > *, .pre-bottom > *, #pre .words', { opacity: 0, y: 14 })
+    let lastWord = 0
     gsap
       .timeline()
+      // intro: photo, name, corners
+      .to('.pre-photo', { scale: 1, opacity: 1, duration: 0.9, ease: 'expo.out' }, 0)
+      .to('.pre-name span', { yPercent: 0, duration: 0.9, ease: 'expo.out', stagger: 0.035 }, 0.15)
+      .to('.pre-top > *, .pre-bottom > *, #pre .words', { opacity: 1, y: 0, duration: 0.7, ease: 'power3.out', stagger: 0.06 }, 0.3)
+      // progress: counter, gold ring, bottom bar and cycling words
       .to(counter, {
         v: 100,
-        duration: 1.8,
+        duration: 2,
         ease: 'power2.inOut',
         onUpdate: () => {
           cnt.textContent = Math.round(counter.v)
-          wEl.textContent = preloaderWords[Math.min(preloaderWords.length - 1, Math.floor(counter.v / 26))]
+          ring.style.strokeDashoffset = String(ringLen * (1 - counter.v / 100))
+          const i = Math.min(preloaderWords.length - 1, Math.floor(counter.v / 26))
+          if (i !== lastWord) {
+            lastWord = i
+            gsap.fromTo(wEl, { yPercent: 100, opacity: 0 }, { yPercent: 0, opacity: 1, duration: 0.45, ease: 'power3.out' })
+            wEl.textContent = preloaderWords[i]
+          }
         },
-      })
-      .to('#prebar', { scaleX: 1, duration: 1.8, ease: 'power2.inOut' }, 0)
-      .to(pre, { yPercent: -100, duration: 1, ease: 'expo.inOut' }, '+=.15')
+      }, 0.2)
+      .to('#prebar', { scaleX: 1, duration: 2, ease: 'power2.inOut' }, 0.2)
+      // outro: content lifts and fades, then the screen slides up
+      .to('.pre-center, .pre-top, .pre-bottom', { y: -40, opacity: 0, duration: 0.6, ease: 'power3.in', stagger: 0.05 }, '+=.2')
+      .to(pre, { yPercent: -100, duration: 1, ease: 'expo.inOut' }, '-=.2')
       .to(heroChars, { yPercent: 0, duration: 1.1, ease: 'expo.out', stagger: 0.045 }, '-=.45')
       .to('#oval', { scale: 1, rotate: 0, duration: 1.2, ease: 'expo.out' }, '<.15')
       .to('.hero .toprow > *, .hero .bottom > *', { y: 0, opacity: 1, duration: 0.9, ease: 'power3.out', stagger: 0.08 }, '<.2')
@@ -270,7 +314,7 @@ export function initAnimations() {
     ctx.revert()
     lenis.destroy()
     document.body.style.background = ''
-    document.body.classList.remove('cursor-on')
+    document.body.classList.remove('cursor-on', 'cursor-grow')
     pre.style.display = ''
   }
 }

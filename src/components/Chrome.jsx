@@ -7,11 +7,43 @@ import portrait from '../assets/daud.jpg'
 export function Preloader() {
   return (
     <div id="pre" aria-hidden="true">
-      <div className="words">
-        <span>{preloaderWords[0]}</span>
+      <div className="pre-top mono">
+        <span>{profile.name} — Portfolio</span>
+        <span>© {new Date().getFullYear()}</span>
       </div>
-      <div className="count">
-        <span id="cnt">0</span>
+
+      <div className="pre-center">
+        <div className="pre-photo">
+          <svg viewBox="0 0 120 120">
+            <circle className="track" cx="60" cy="60" r="56" />
+            <circle className="prog" id="prering" cx="60" cy="60" r="56" />
+          </svg>
+          <img src={portrait} alt="" />
+        </div>
+        <div className="pre-name">
+          {profile.first.split('').map((c, i) => (
+            <span key={`f${i}`}>{c}</span>
+          ))}
+          <span>&nbsp;</span>
+          {profile.last.split('').map((c, i) => (
+            <span key={`l${i}`} className="gold">
+              {c}
+            </span>
+          ))}
+        </div>
+        <div className="words">
+          <span>{preloaderWords[0]}</span>
+        </div>
+      </div>
+
+      <div className="pre-bottom">
+        <span className="mono">
+          {profile.role} · {profile.location}
+        </span>
+        <div className="count">
+          <span id="cnt">0</span>
+          <sup>%</sup>
+        </div>
       </div>
       <div className="bar" id="prebar" />
     </div>
