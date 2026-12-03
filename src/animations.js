@@ -173,7 +173,7 @@ export function initAnimations() {
 
     /* page background: slightly lifted warm black for about/experience */
     const setTheme = (t) => {
-      document.body.style.background = t === 'bone' ? '#131110' : ''
+      document.body.style.background = ''
     }
     document.querySelectorAll('[data-theme-bg]').forEach((sec) =>
       ScrollTrigger.create({
