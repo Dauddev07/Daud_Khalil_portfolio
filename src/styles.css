@@ -4,7 +4,7 @@ html { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; 
 
 /* Layout: award-style editorial folio. Preloader -> giant kinetic name split around an oval portrait that grows on scroll -> velocity marquee -> word-by-word highlighted about (page turns bone) -> hover rows for experience -> pinned horizontal project gallery -> skill rows -> cobalt contact with live Pakistan clock. Colors are a deliberate fixed palette; the page itself animates between ink, bone and cobalt. */
 :root {
-  --ink: #0c0a09; --ink-2: #191614; --bone: #f3ede4; --bone-2: #e7ded0; --mid: #9a9089; --line-d: rgba(255,255,255,.09); --line-l: rgba(255,255,255,.09);
+  --ink: #2f3033; --ink-2: #3a3b3f; --bone: #f3ede4; --bone-2: #e7ded0; --mid: #9a9089; --line-d: rgba(255,255,255,.13); --line-l: rgba(255,255,255,.13);
   --cobalt: #dda94f; --cobalt-2: #b07d2a; --hot: #eec77e; --cyan: #eec77e; --haze: #8aa0b8;
   --g: linear-gradient(115deg, #f6dca4 0%, #eec77e 30%, #dda94f 60%, #b07d2a 100%);
   --g2: linear-gradient(115deg, #ffffff, #eec77e 55%, #dda94f);
@@ -47,7 +47,7 @@ button { font: inherit; color: inherit; }
 /* nav */
 header.nav { position: fixed; inset: 0 0 auto; z-index: 70; padding-top: calc(env(safe-area-inset-top, 0px) + 12px); color: #fff; pointer-events: none; }
 header.nav .wrap > * { pointer-events: auto; }
-header.nav .me, header.nav .nav-r { background: rgba(19,17,16,.86); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border: 1px solid rgba(255,255,255,.12); border-radius: 999px; padding: 6px 18px 6px 6px; }
+header.nav .me, header.nav .nav-r { background: rgba(47,48,51,.86); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border: 1px solid rgba(255,255,255,.12); border-radius: 999px; padding: 6px 18px 6px 6px; }
 header.nav .nav-r { padding: 6px 8px 6px 18px; }
 header.nav .wrap { display: flex; justify-content: space-between; align-items: center; height: 60px; }
 .me { display: flex; align-items: center; gap: 12px; font-weight: 600; font-size: 15px; }
@@ -61,7 +61,7 @@ header.nav .wrap { display: flex; justify-content: space-between; align-items: c
 .menu-open .menu-btn i::before { transform: translateY(4px) rotate(45deg); } .menu-open .menu-btn i::after { transform: translateY(-4px) rotate(-45deg); }
 
 /* overlay menu */
-#overlay { position: fixed; inset: 0; z-index: 65; background: radial-gradient(800px 500px at 90% 0%, rgba(221,169,79,.22), transparent 60%), #120f0d; color: var(--bone); clip-path: circle(0% at calc(100% - 60px) 38px); transition: clip-path .9s cubic-bezier(.76,0,.24,1); display: flex; align-items: center; }
+#overlay { position: fixed; inset: 0; z-index: 65; background: radial-gradient(800px 500px at 90% 0%, rgba(221,169,79,.22), transparent 60%), #2a2b2e; color: var(--bone); clip-path: circle(0% at calc(100% - 60px) 38px); transition: clip-path .9s cubic-bezier(.76,0,.24,1); display: flex; align-items: center; }
 .menu-open #overlay { clip-path: circle(150% at calc(100% - 60px) 38px); }
 #overlay .wrap { width: 100%; display: grid; grid-template-columns: 1.4fr .6fr; gap: 40px; align-items: end; }
 #overlay nav a { display: block; font-family: var(--big); font-size: clamp(3.2rem, 10vw, 8rem); line-height: .95; text-transform: uppercase; overflow: hidden; }
@@ -97,7 +97,7 @@ header.nav .wrap { display: flex; justify-content: space-between; align-items: c
 .marq { padding-block: 34px; overflow: hidden; border-block: 1px solid var(--line-d); }
 .marq .row { display: flex; width: max-content; will-change: transform; }
 .marq span { font-family: var(--big); font-size: clamp(3rem, 9vw, 8rem); line-height: 1; text-transform: uppercase; padding-inline: .3em; white-space: nowrap; }
-.marq span:nth-child(even) { color: transparent; -webkit-text-stroke: 1.5px #6d635b; }
+.marq span:nth-child(even) { color: transparent; -webkit-text-stroke: 1.5px #8d8f94; }
 .marq span:nth-child(4n+1) { background: var(--g); -webkit-background-clip: text; background-clip: text; color: transparent; }
 .marq span.star { color: var(--hot); -webkit-text-stroke: 0; font-size: clamp(2rem, 5vw, 4.5rem); align-self: center; }
 
@@ -120,7 +120,7 @@ section { position: relative; }
 .exp { padding-bottom: clamp(100px, 14vw, 180px); }
 .xrow { position: relative; display: grid; grid-template-columns: 180px 1fr 1.3fr; gap: 24px; align-items: start; padding: 34px 0; border-bottom: 1px solid var(--line-l); overflow: hidden; isolation: isolate; }
 .xrow:first-of-type { border-top: 1px solid var(--line-l); }
-.xrow::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(120deg, #2a2118, #3a2c18 55%, #1c1713); transform: translateY(101%); transition: transform .6s cubic-bezier(.76,0,.24,1); }
+.xrow::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(120deg, #45464b, #4f4a40 55%, #3a3b3f); transform: translateY(101%); transition: transform .6s cubic-bezier(.76,0,.24,1); }
 .xrow:hover::before { transform: none; }
 .xrow:hover { color: #fff; } .xrow:hover h3 { background: var(--g); -webkit-background-clip: text; background-clip: text; color: transparent; }
 .xrow h3 { margin: 0; font-family: var(--big); font-weight: 400; font-size: clamp(2rem, 4vw, 3.4rem); line-height: .95; text-transform: uppercase; }
@@ -136,7 +136,7 @@ section { position: relative; }
 .work .head { padding-top: clamp(90px, 12vw, 160px); }
 .hwrap { position: relative; }
 .htrack { display: flex; gap: 3vw; padding-left: max(20px, calc((100vw - 1320px) / 2 + 20px)); padding-right: 6vw; padding-block: 40px 60px; width: max-content; will-change: transform; }
-.panel { width: min(78vw, 1040px); flex: none; display: grid; grid-template-columns: 1fr 1fr; gap: 3vw; align-items: stretch; border-radius: 28px; background: linear-gradient(160deg, #1d1916, #120f0d); border: 1px solid var(--line-d); padding: clamp(24px, 3vw, 44px); min-height: min(68vh, 620px); }
+.panel { width: min(78vw, 1040px); flex: none; display: grid; grid-template-columns: 1fr 1fr; gap: 3vw; align-items: stretch; border-radius: 28px; background: linear-gradient(160deg, #3a3b3f, #2a2b2e); border: 1px solid var(--line-d); padding: clamp(24px, 3vw, 44px); min-height: min(68vh, 620px); }
 .panel .num { font-family: var(--big); font-size: clamp(4rem, 8vw, 7rem); line-height: .8; color: transparent; -webkit-text-stroke: 1.5px var(--mid); }
 .panel h3 { font-family: var(--big); font-weight: 400; text-transform: uppercase; font-size: clamp(2.2rem, 4vw, 3.6rem); line-height: .95; margin: 18px 0 10px; }
 .panel .cat { color: var(--cyan); }
@@ -200,7 +200,7 @@ section { position: relative; }
 .edu .g { font-family: var(--big); font-size: 4.4rem; line-height: .85; background: var(--g); -webkit-background-clip: text; background-clip: text; color: transparent; }
 
 /* contact */
-.contact { background: radial-gradient(900px 520px at 90% 0%, rgba(221,169,79,.25), transparent 60%), radial-gradient(700px 500px at 0% 100%, rgba(138,160,184,.14), transparent 60%), #110e0c; color: var(--bone); border-top: 1px solid var(--line-d); padding-top: clamp(90px, 12vw, 160px); overflow: hidden; }
+.contact { background: radial-gradient(900px 520px at 90% 0%, rgba(221,169,79,.25), transparent 60%), radial-gradient(700px 500px at 0% 100%, rgba(138,160,184,.14), transparent 60%), #2a2b2e; color: var(--bone); border-top: 1px solid var(--line-d); padding-top: clamp(90px, 12vw, 160px); overflow: hidden; }
 .contact .big { color: var(--bone); font-family: var(--serif); font-weight: 700; letter-spacing: -.03em; font-size: clamp(4.2rem, 15vw, 15rem); line-height: .85; margin: 0; }
 .contact .big span { display: block; }
 .contact .big span span { background: var(--g2); -webkit-background-clip: text; background-clip: text; color: transparent; padding-bottom: .22em; margin-bottom: -.22em; }
@@ -315,19 +315,3 @@ a.c-card .c-arr { right: 18px; }
 body.cursor-grow .cursor-dot { scale: 0; }
 .cursor { transition: opacity .3s, width .4s cubic-bezier(.2,.8,.2,1), height .4s cubic-bezier(.2,.8,.2,1), background .35s, box-shadow .35s, scale .2s; }
 
-/* Light + dark mix: About, Experience and Skills sit on warm cream; hero, work and contact stay warm black.
-   Gold gradients are deepened on cream so they keep contrast. */
-.about, .exp, .skills {
-  --fg: #1a1512; --mid: #6f655c;
-  --line-d: rgba(26, 21, 18, .14); --line-l: rgba(26, 21, 18, .14);
-  --g: linear-gradient(115deg, #c08a2e 0%, #9a6a1c 55%, #6e4a10 100%);
-  --g2: linear-gradient(115deg, #2a1f14 0%, #7a5216 55%, #b07d2a 100%);
-  background: var(--bone); color: var(--fg); z-index: 1;
-}
-.about { border-radius: clamp(24px, 4vw, 48px) clamp(24px, 4vw, 48px) 0 0; }
-.exp { border-radius: 0 0 clamp(24px, 4vw, 48px) clamp(24px, 4vw, 48px); }
-.skills { border-radius: clamp(24px, 4vw, 48px); }
-.skills .tag { color: #3a302a; background: rgba(255, 255, 255, .55); }
-.exp .now-tag { color: #fff; }
-.exp .xrow:hover { --g: linear-gradient(115deg, #f6dca4 0%, #eec77e 30%, #dda94f 60%, #b07d2a 100%); }
-.exp .xrow::before { background: linear-gradient(120deg, #1c1713, #2a2118 55%, #14110f); }
