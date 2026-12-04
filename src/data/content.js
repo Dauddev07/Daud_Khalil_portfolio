@@ -31,7 +31,7 @@ export const aboutText = [
 ]
 
 export const stats = [
-  { value: '2', label: '+ years of experience' },
+  { value: '6', label: '+ months in industry' },
   { value: '10', label: '+ projects shipped' },
   { value: '5', label: '+ live deployments' },
   { value: '3.75', label: 'CGPA' },
@@ -39,7 +39,7 @@ export const stats = [
 
 export const experience = [
   {
-    period: 'Full-time',
+    period: 'Oct 2026 — Now',
     current: true,
     role: 'Associate Software Engineer',
     company: 'Techverx · Lahore',
@@ -50,7 +50,7 @@ export const experience = [
     ],
   },
   {
-    period: 'Internship',
+    period: 'Jun — Sep 2026',
     role: 'AI/ML Intern',
     company: 'Techverx · Lahore',
     points: [
